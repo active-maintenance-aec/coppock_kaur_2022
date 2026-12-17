@@ -8,6 +8,13 @@ format:
     toc: true
   pdf:
     output-file: coppock_kaur_2022_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     toc-depth: 2
     number-sections: true
@@ -356,7 +363,9 @@ corrections |>
                   "Probability in the deposit", "Probability in appendix C"),
     caption = "The imputation probabilities the deposited case file transcribes differently from the appendix C narrative that states them. The imputed value is the point imputation, which agrees with appendix C in every case."
   ) |>
-  latex_only(\(k) k |> kable_styling(latex_options = "hold_position", font_size = 8))
+  latex_only(\(k) k |> kable_styling(latex_options = "hold_position", font_size = 8) |>
+    column_spec(1, width = "4.3cm") |>
+    column_spec(4:5, width = "2.2cm"))
 ```
 
 `r n_complemented` of the `r nrow(corrections)` are exact complements, and in all `r english_number(n_complemented)` the deposit contradicts itself: an imputed potential outcome of 1 sits beside a probability below one half, which says the imputation is more likely to be 0 than 1. The main text states the South Africa probability too, on page 10, and states it as 0.8. The other `r n_off_by_one_step` differ from the stated probability by one step of 0.1 and none of them crosses one half, so none changes an imputed value.
@@ -449,8 +458,11 @@ gt |>
     caption = "Ground truth: the published value against the deposited script and against the maintained rewrite. A blank Paper column means the quantity is not stated in the article or its appendix; a blank Archive column means no deposited script prints it."
   ) |>
   latex_only(\(k) k |>
-    kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 5) |>
-    column_spec(2, width = "5cm"))
+    kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 6) |>
+    column_spec(1, width = "1.4cm") |>
+    column_spec(2, width = "3.2cm") |>
+    column_spec(3:5, width = "2.3cm") |>
+    column_spec(6:7, width = "0.7cm"))
 ```
 
 Of the `r n_claims` recorded claims, `r n_archive_verifiable` can be compared against both the article and a deposited script, and `r n_archive_match` of those match. Six further claims are stated in the article but computed by no deposited script: the probability-weighted point estimate of the bounds in the probabilistic extension, [-5, 25], and the 2.5th and 97.5th quantiles of each bound, [-20, 0] and [10, 30]. The rewrite computes all six from the enumerated scenarios in `table_4_probabilistic.R` and all six match.

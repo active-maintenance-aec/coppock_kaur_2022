@@ -1050,5 +1050,5 @@ and both reproduce.
 
 Package versions used for this report.
 
-R version: R version 4.6.2 (2026-10-29). The archive was written against
+R version: R version 4.6.1 (2026-06-24). The archive was written against
 R 4.1.2.
