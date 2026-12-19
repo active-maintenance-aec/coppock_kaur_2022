@@ -560,6 +560,37 @@ entries <- tribble(
     "swapped the sum of the untreated outcomes is the same either way: no bound, figure, or ",
     "table in the article moves."),
   "",
+  NA_character_,
+
+  # Entries 23 and 24 were added 2026-12-18, after the note was public, so they take the next
+  # free numbers. Both correct the appendix's own reference list. Entry 24 corrects one error
+  # in two places: passages joined by a blank line, locations by "; ".
+  23, "bibliographic", "reference_audit", "brief",
+  "A journal, volume, and page range printed as \"Rts. Q 597:604\", in Hayner (1994)",
+  "app. p. 22, refs",
+  "\"Fifteen Truth Commissions-1974 to 1994: A Comparative Study.\" [[Rts. Q 597:604.]]",
+  "\"Fifteen Truth Commissions-1974 to 1994: A Comparative Study.\" [[Human Rights Quarterly 16(4):597–655.]]",
+  str_c("The article is in Human Rights Quarterly 16(4) and begins on p. 597 (doi ",
+        "[10.2307/762562](https://doi.org/10.2307/762562)). The DOI record gives no last page; ",
+        "655 is the last page other published reference lists give. The printed form puts the first ",
+        "page where the volume belongs."),
+  "",
+  NA_character_,
+
+  24, "bibliographic", "reference_audit", "brief",
+  "Rachel A. May cited by first name, with co-authors the article does not have",
+  "app. p. 8; app. p. 23, refs",
+  str_c("(Grandin, 2005; [[Rachel et al., 2013;]] Corntassel and Holder, 2008;",
+        "\n\n",
+        "[[Rachel, A et al.]] 2013."),
+  str_c("(Grandin, 2005; [[May, 2013;]] Corntassel and Holder, 2008;",
+        "\n\n",
+        "[[May, Rachel A.]] 2013."),
+  str_c("The article's first page names one author, Rachel A. May ",
+        "([journal page](https://rcientificas.uninorte.edu.co/investigacion/es/article/view/5541)). ",
+        "The year, title, volume, and pages of the reference are correct. Alphabetized by surname, ",
+        "the entry would stand earlier in the list; it is corrected where it was printed."),
+  "",
   NA_character_) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values),
                 as.character))
@@ -645,7 +676,7 @@ emit <- function(n) {
 
 This note lists `r english_number(nrow(entries))` corrections to "Qualitative Imputation of Missing Potential Outcomes," published in *American Journal of Political Science* 66(3), doi [10.1111/ajps.12697](https://doi.org/10.1111/ajps.12697). **None of them changes a conclusion of the article.** The extreme value bounds on the average treatment effect, which are the article's headline result, are unchanged at [`r sprintf("%.0f", exact_bound("Democratization", "ATE", "s4", "lower"))`, `r sprintf("%.0f", exact_bound("Democratization", "ATE", "s4", "upper"))`] with a width of `r sprintf("%.0f", ate_width_exact)` points, as are every number in the abstract, the expert survey comparison in Figure 4, Table 5, and every quantity in the end-of-conflict application in Appendix A. **One published quantity does move materially**: the average treatment effect on the treated, which the article summarizes as a `r att_published` percentage point effect and which is `r sprintf("%.1f", att_exact)` points once the imputation probabilities the article's own appendix C states are the ones the analysis uses.
 
-Entries 12 to 21 are of a different kind from the eleven before them. Entries 12 to 18 are misspellings, a missing space, a missing full stop, and three defects in the reference list, and they are here because a corrected re-typesetting of the article was prepared, which meant reading every word of it and of its appendix against the published pages. That is a finer sieve than any pass over the analysis, and no error is too small to list. Entries 19 to 21 are reference page ranges printed as a first page alone, found by an audit that checks every entry in the reference list against Crossref.
+Entries 12 to 21 are of a different kind from the eleven before them. Entries 12 to 18 are misspellings, a missing space, a missing full stop, and three defects in the reference list, and they are here because a corrected re-typesetting of the article was prepared, which meant reading every word of it and of its appendix against the published pages. That is a finer sieve than any pass over the analysis, and no error is too small to list. Entries 19 to 21 are reference page ranges printed as a first page alone, found by an audit that checks every entry in the reference list against Crossref. Entries 23 and 24 are two references in the appendix's own list, found by comparing the references with the cited works; they follow entry 22 so that no existing number changes.
 
 The first two entries are transcription errors in the deposited case data, and entries 3, 4, 9, and 10 are their consequences. The imputed potential outcomes in this article are not measurements. They are qualitative judgments, set out case by case in appendix C with the reasoning behind each one, and the deposited `cases_clean.csv` is a transcription of those judgments. `r str_to_sentence(english_number(nrow(corrections)))` of its imputation probabilities do not match the probability the appendix C narrative for that case states. Correcting them restores what the article always said it was doing. Entry 22 is a third transcription error, in two observed outcomes rather than imputed ones, and it moves no quantity.
 
@@ -821,6 +852,27 @@ walk(19:21, emit)
 
 ```{r entry-22, results="asis"}
 emit(22)
+```
+
+```{r entry-23, results="asis"}
+emit(23)
+```
+
+```{r entry-24, results="asis"}
+# One error in two places: one published-corrected pair at each.
+local({
+  e <- entries |> filter(entry == 24)
+  pages <- str_split_1(e$location, "; ")
+  was <- str_split_1(e$published, "\n\n")
+  now <- str_split_1(e$corrected, "\n\n")
+  stopifnot(length(pages) == length(was), length(pages) == length(now))
+  emit_heading(24)
+  walk(seq_along(pages), function(i) {
+    cat("\n\nPublished, ", pages[i], ":\n\n> ", bold(was[i]),
+        "\n\nCorrected:\n\n> ", bold(now[i]), "\n\n", sep = "")
+  })
+  cat(e$note, "\n", sep = "")
+})
 ```
 
 ```{r emit-spine}

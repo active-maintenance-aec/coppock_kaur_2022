@@ -22,6 +22,8 @@
     prose](#entries-3-and-4-through-10-eight-claims-in-the-articles-prose)
   - [Two appendix cells the deposit does not support, and two it
     transposes](#two-appendix-cells-the-deposit-does-not-support-and-two-it-transposes)
+  - [Two references in the appendix’s own
+    list](#two-references-in-the-appendixs-own-list)
 - [Number-by-number comparison](#number-by-number-comparison)
   - [Coverage](#coverage)
   - [Appendix Tables B.1 and B.2](#appendix-tables-b1-and-b2)
@@ -354,7 +356,7 @@ disagreement rather than failing on it.
 Nothing in the deposited code is wrong. The deposited data are wrong in
 seven cells, and eight claims in the article’s prose, spread over six
 sentences, are wrong on the article’s own terms. All of it is set out
-with corrected sentences and corrected floats as twenty-two numbered
+with corrected sentences and corrected floats as twenty-four numbered
 entries in `coppock_kaur_2022_errata.pdf` at the root of this
 repository. None of it changes a conclusion. The sections below carry
 the note’s numbering.
@@ -558,6 +560,14 @@ table against the deposit, so the comparison counts below are
 unaffected. Earlier versions of this report described Azerbaijan as the
 only case breaking the switching equation; the column that script writes
 had flagged Bangladesh as well.
+
+## Two references in the appendix’s own list
+
+**Hayner (1994) and May (2013) (entries 23 and 24).** The appendix
+prints the first as “Rts. Q 597:604”, which is *Human Rights Quarterly*
+16(4):597–655, and cites the second as “Rachel et al.”, where the
+article has one author, Rachel A. May. No estimate or claim depends on
+either.
 
 # Number-by-number comparison
 
